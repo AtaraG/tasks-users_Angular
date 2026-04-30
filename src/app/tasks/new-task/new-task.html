@@ -1,0 +1,33 @@
+<div class="backdrop" (click)="onCancel()"></div>
+<dialog open>
+  <h2>משימה חדשה</h2>
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+    <p>
+      <label for="title">כותרת</label>
+      <input type="text" id="title" name="title" [(ngModel)]="enteredTitle" required maxlength="18" #titleModel="ngModel" />
+      @if (titleModel.invalid && titleModel.touched) {
+        <span class="error-message">חובה להזין כותרת (עד 18 תווים)</span>
+      }
+    </p>
+
+    <p>
+      <label for="summary">תיאור</label>
+      <textarea id="summary" name="summary" rows="5" [(ngModel)]="enteredSummary" maxlength="50" #summaryModel="ngModel"></textarea>
+      @if (summaryModel.invalid ) {
+        <span class="error-message">נא להוסיף תיאור עד 50 תווים </span>
+      }
+    </p>
+
+    <p>
+      <label for="dueDate">תאריך יעד</label>
+      <input type="date" id="dueDate" name="dueDate" [(ngModel)]="enteredDate" required #dateModel="ngModel"/>
+      @if (dateModel.invalid && (dateModel.touched || dateModel.dirty)) {
+    <span class="error-message">נא לבחור תאריך יעד</span>
+  }
+    </p>
+
+    <div class="actions">
+      <button type="button" (click)="onCancel()">ביטול</button>
+      <button type="submit" [disabled]="myForm.invalid">הוספת משימה</button>    </div>
+  </form>
+</dialog>

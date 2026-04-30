@@ -1,0 +1,72 @@
+<div class="backdrop" (click)="onCancel()"></div>
+<dialog open dir="rtl">
+  <h2>הוספת משתמש חדש</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    
+    <div formGroupName="fullName" class="form-row">
+      <p>
+        <label for="firstName">שם פרטי</label>
+        <input id="firstName" formControlName="firstName" />
+        @if (userForm.get('fullName.firstName')?.invalid && userForm.get('fullName.firstName')?.touched) {
+          <span class="error-message">שם פרטי הוא שדה חובה</span>
+        }
+      </p>
+      <p>
+        <label for="lastName">שם משפחה</label>
+        <input id="lastName" formControlName="lastName" />
+        @if (userForm.get('fullName.lastName')?.invalid && userForm.get('fullName.lastName')?.touched) {
+          <span class="error-message">שם משפחה הוא שדה חובה</span>
+        }
+      </p>
+    </div>
+
+    <p>
+      <label for="email">אימייל</label>
+      <input type="email" id="email" formControlName="email" />
+      @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
+        <span class="error-message">נא להזין כתובת אימייל תקינה</span>
+      }
+    </p>
+
+   <div formGroupName="passwords" class="form-row">
+  <p>
+    <label for="password">סיסמה</label>
+    <input type="password" id="password" formControlName="password" />
+    @if (userForm.get('passwords.password')?.invalid && userForm.get('passwords.password')?.touched) {
+      <span class="error-message">הסיסמה חייבת להכיל לפחות 6 תווים</span>
+    }
+  </p>
+  <p>
+    <label for="confirmPassword">אימות סיסמה</label>
+    <input type="password" id="confirmPassword" formControlName="confirmPassword" />
+    
+    @if (userForm.get('passwords')?.hasError('Mismatch') && userForm.get('passwords.confirmPassword')?.touched) {
+      <span class="error-message">הסיסמאות אינן תואמות</span>
+    }
+  </p>
+</div>
+
+<div class="category-section">
+  <label>בחר קטגוריות:</label>
+  <div formArrayName="Categories" class="checkbox-grid">
+  @for (cat of categories; track $index) {
+    <div class="checkbox-control">
+      <label [for]="'cat-' + $index">
+        <input 
+          type="checkbox" 
+          [formControlName]="$index" 
+          [id]="'cat-' + $index" 
+        />
+        {{ cat }} </label>
+    </div>
+  }
+</div>
+</div>
+
+    <div class="actions">
+      <button type="button" (click)="onCancel()">ביטול</button>
+      <button type="submit" [disabled]="userForm.invalid">צור משתמש</button>
+    </div>
+  </form>
+</dialog>

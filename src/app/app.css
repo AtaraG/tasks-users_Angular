@@ -1,0 +1,83 @@
+.main-container {
+  max-width: 1200px; /* הגדלתי מעט את הרוחב כדי שיכנסו 4 משתמשים בנוחות */
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.top-actions {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* פריסת הטורים */
+.content-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* אזור המשתמשים - תופס את רוב המקום */
+.users-section {
+  flex: 1; /* יחס של 3 מול 1 */
+}
+
+/* הגריד של המשתמשים - 4 בשורה */
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* בדיוק 4 עמודות שוות */
+  gap: 20px;
+}
+
+.user-wrapper {
+  cursor: pointer;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 10px;
+  transition: all 0.3s ease;
+  background: #fff;
+  text-align: center;
+}
+
+.user-wrapper:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+}
+/* מצב בחירת משתמש - גוון לאטה עדין */
+.user-wrapper.active {
+  border-color: #d2b48c; /* Tan / Latte */
+  background-color: #f5f0e8; /* צבע שמנת קפה עדין */
+}
+
+/* אזור המשימות - סיידבר בצד ימין */
+.tasks-sidebar {
+  flex: 1;
+  /* background-color: #faf8f5; רקע ניוד בהיר מאוד */
+  border-left: 1px solid #e9e2d7; /* קו מפריד בגוון חול */
+  padding-left: 20px; /* צמצמתי את ה-15% כדי שלא יברח מהמסך */
+  min-width: 350px;
+}
+
+/* עיצוב כפתור הוספת משתמש - גוון קפה עמוק */
+.add-user-btn {
+  background-color: #a17e64; /* Coffee Brown */
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-user-btn:hover {
+  background-color: #a37d60; /* קפה כהה יותר במעבר עכבר */
+}
+
+/* הודעת פלייסחולדר */
+.placeholder-box {
+  padding: 40px 20px;
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+  color: #999;
+  text-align: center;
+}

@@ -1,0 +1,12 @@
+<article class="task-card">
+  <div class="task-header">
+    <h3>{{ myTask()?.title }}</h3>
+    <time>{{ myTask()?.dueDate }}</time>
+  </div>
+  
+  <p class="task-summary">{{ myTask()?.summary }}</p>
+
+  <div class="task-actions">
+    <button class="complete-btn" (click)="onCompleteTask()">סיום משימה</button>
+  </div>
+</article>

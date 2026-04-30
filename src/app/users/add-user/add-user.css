@@ -1,0 +1,167 @@
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(74, 66, 56, 0.4); /* חום קפה שקוף */
+  z-index: 10;
+}
+
+dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 500px; /* מעט רחב יותר כדי להכיל שורות כפולות */
+  background-color: #fffdfb;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  z-index: 100;
+  direction: rtl;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+}
+
+dialog h2 {
+  margin: 0 0 25px 0;
+  color: #4a4238;
+  font-size: 1.5rem;
+  text-align: center;
+  border-bottom: 2px solid #f2ede4;
+  padding-bottom: 10px;
+}
+.form-row {
+  display: flex;
+  gap: 15px; /* רווח בין שם פרטי למשפחה / סיסמאות */
+}
+
+.form-row p {
+  flex: 1;
+}
+
+p {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-weight: 600;
+  color: #8e7d6a;
+  font-size: 0.85rem;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid #e9e2d7;
+  border-radius: 10px;
+  background-color: #fcfaf8;
+  font-size: 0.95rem;
+  color: #5d5448;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #bcab94;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(188, 171, 148, 0.1);
+}
+
+.error-message {
+  color: #b35a5a;
+  font-size: 0.75rem;
+  margin-top: 2px;
+}
+.category-section {
+  margin-top: 10px;
+  padding: 15px;
+  background-color: #f9f5f0;
+  border-radius: 12px;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* שתי עמודות של צ'קבוקסים */
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-control {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-control label {
+  font-weight: 400;
+  color: #6e6458;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-control input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #6f4e37; /* צבע הקפה לצ'קבוקס */
+  cursor: pointer;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.actions button {
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+button[type="button"] {
+  background-color: transparent;
+  border: 1px solid #dcd3c1;
+  color: #a69a8b;
+}
+
+button[type="submit"] {
+  background-color: #6f4e37;
+  color: white;
+  border: none;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #593e2a;
+}
+
+button[type="submit"]:disabled {
+  background-color: #dcd3c1;
+  cursor: not-allowed;
+}
+
+/* --- 4. ניהול שגיאות --- */
+/* איחוד כל מצבי השגיאה לסלקטור אחד חזק */
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched,
+.checkbox-grid.ng-invalid.ng-dirty {
+  border: 1px solid #dc3545 !important;
+  background-color: #fff8f8;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+  display: block;
+  font-weight: 500;
+}

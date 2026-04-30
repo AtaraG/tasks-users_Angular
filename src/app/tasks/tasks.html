@@ -1,0 +1,25 @@
+@if (isAddingTask()) {
+  <app-new-task (close)="onCloseAddTask()" (add)="onAddTask($event)"></app-new-task>
+}
+
+<div class="user-container" dir="rtl">
+  <h2>שלום, {{ userName() }}</h2>
+
+  <button (click)="onStartAddTask()">הוסף משימה חדשה +</button>
+
+  <hr>
+
+  <h3>המשימות שלי:</h3>
+  <ul>
+    @for (taskItem of selectedUserTasks(); track taskItem.id) {
+      <li>
+        <app-task 
+          [myTask]="taskItem" 
+          (complete)="onRemoveTask($event)">
+        </app-task>
+      </li>
+    } @empty {
+      <li>אין משימות כרגע...</li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,145 @@
+/* הרקע המוחשך מאחורי המודאל */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(74, 66, 56, 0.4); /* חום קפה שקוף */
+  z-index: 10;
+}
+
+/* חלון הדיאלוג עצמו */
+dialog {
+  position: fixed;
+  top: 50%;         /* ממקם את הקצה העליון במרכז הגובה */
+  left: 50%;        /* ממקם את הקצה השמאלי במרכז הרוחב */
+  transform: translate(-50%, -50%); /* מזיז את האלמנט חצי מהגובה והרוחב של עצמו אחורה, למרכז מדויק */
+  
+  width: 90%;       /* מאפשר גמישות במסכים קטנים */
+  max-width: 450px;
+  background-color: #fffdfb;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  z-index: 100;
+  direction: rtl;
+  font-family: 'Segoe UI', sans-serif;
+  
+  /* חשוב עבור תגית dialog מקורית */
+  margin: 0; 
+}
+
+dialog h2 {
+  margin: 0 0 20px 0;
+  color: #4a4238; /* חום קפה עמוק */
+  font-size: 1.5rem;
+  text-align: center;
+}
+p {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-weight: 600;
+  color: #8e7d6a; /* מוקה */
+  font-size: 0.9rem;
+}
+
+input, textarea {
+  padding: 12px;
+  border: 1px solid #e9e2d7;
+  border-radius: 10px;
+  background-color: #fcfaf8;
+  font-size: 1rem;
+  color: #5d5448;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #bcab94; /* ניוד כהה יותר בפוקוס */
+  background-color: #ffffff;
+}
+
+/* הודעות שגיאה */
+.error-message {
+  color: #b35a5a; /* אדום עמוק עדין, לא צועק */
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.actions button {
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+/* כפתור ביטול */
+button[type="button"] {
+  background-color: transparent;
+  border: 1px solid #dcd3c1;
+  color: #a69a8b;
+}
+
+button[type="button"]:hover {
+  background-color: #f9f5f0;
+  color: #8e7d6a;
+}
+
+/* כפתור הוספה */
+button[type="submit"] {
+  background-color: #6f4e37; /* חום קפה */
+  color: white;
+  border: none;
+  box-shadow: 0 4px 10px rgba(111, 78, 55, 0.2);
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #593e2a;
+}
+
+button[type="submit"]:disabled {
+  background-color: #dcd3c1;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+/* עיצוב שדות לא תקינים שנגעו בהם */
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border: 3px solid #dc3545 ;
+  background-color: #fff8f8;
+}
+
+/* עיצוב שדות תקינים שנגעו בהם */
+input.ng-valid.ng-touched,
+textarea.ng-valid.ng-touched {
+  border: 3px solid #28a745 ;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  display: block; /* כדי שירד שורה מתחת לאינפוט */
+  font-weight: 500;
+}
+
+/* בונוס: שהלייבל יהיה אדום כשיש שגיאה בשדה שאחריו */
+p:has(input.ng-invalid.ng-touched) label,
+p:has(textarea.ng-invalid.ng-touched) label {
+  color: #dc3545;
+}

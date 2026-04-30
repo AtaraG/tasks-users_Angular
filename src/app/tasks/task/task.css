@@ -1,0 +1,69 @@
+.task-card {
+  background-color: #ffffff;
+  border: 1px solid #eee4d8;
+  border-radius: 12px; /* פינות מעט פחות עגולות נותנות תחושת "סדר" */
+  padding: 12px 16px; /* צמצום הפדינג */
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(142, 125, 106, 0.05);
+  position: relative; /* מאפשר לנו לשחק עם מיקומים */
+  direction: rtl;
+}
+
+/* שורת הכותרת */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px; /* צמצום הרווח בין הכותרת לתיאור */
+}
+
+.task-header h3 {
+  margin: 0;
+  font-size: 1rem; /* הקטנה קלה של הפונט */
+  color: #4a4238;
+}
+
+/* התאריך - נעשה אותו קטן ועדין יותר */
+.task-header time {
+  font-size: 0.75rem;
+  color: #a69a8b;
+  background-color: #fcfaf8;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* תיאור המשימה - צמצום המקום */
+.task-summary {
+  margin: 0 0 10px 0;
+  font-size: 0.85rem; /* הקטנת הכתב */
+  color: #7a7166;
+  line-height: 1.3; /* צמצום המרווח בין השורות */
+  max-width: 80%; /* משאיר מקום לכפתור בצד */
+}
+
+/* כפתור סיום משימה - נהפוך אותו לקטן יותר ונמקם אותו בפינה */
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.complete-btn {
+  background-color: transparent;
+  color: #8e7d6a;
+  border: 1px solid #dcd3c1;
+  padding: 4px 12px; /* כפתור קטן משמעותית */
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.complete-btn:hover {
+  background-color: #8e7d6a;
+  color: white;
+  border-color: #8e7d6a;
+}
+.task-card {
+  border-right: 4px solid #dcd3c1; /* פס ניוד דקורטיבי בצד המשימה */
+}

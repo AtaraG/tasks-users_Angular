@@ -10,7 +10,7 @@
   },
   "include": [
     "src/**/*.ts"
-  ],
+, "src/app/users/fake-data.ts"  ],
   "exclude": [
     "src/**/*.spec.ts"
   ]

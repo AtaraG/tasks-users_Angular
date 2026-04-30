@@ -1,0 +1,30 @@
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* צמצום משמעותי של המרווח למעלה ולמטה */
+  padding: 15px 10px; 
+  background-color: #fffdfb;
+  border-bottom: 1px solid #f2ede4; /* קו עדין מאוד להפרדה */
+}
+
+header img {
+  /* הקטנת הלוגו למידה קומפקטית יותר */
+  width: 120px; 
+  margin-bottom: 5px; /* צמצום המרווח בין הלוגו לכותרת */
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem; /* הקטנת הכותרת My Tasks */
+  color: #4a4238;
+}
+
+header p {
+  margin: 2px 0 0 0; /* צמצום המרווח של משפט התיאור */
+  font-size: 0.9rem; /* הקטנת התיאור */
+  color: #a69a8b;
+  font-style: italic;
+}
